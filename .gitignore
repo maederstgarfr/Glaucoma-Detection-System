@@ -218,3 +218,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# PAPILA dataset and patient-level metadata
+/Papila/
+/Papila.zip
+/manifest.csv
+/file_list.csv
+
+# Training outputs and backups
+/outputs/
+/outputs_backup_*/
+/runs/
+/wandb/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Local environment and temporary files
+.env
+.venv/
+venv/
+__pycache__/
+*.log
+*.tmp
+*.bak
