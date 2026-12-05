@@ -1,345 +1,422 @@
-# سامانه هوشمند تشخیص گلوکوم از تصاویر فوندوس چشم
+# Glaucoma Detection System
+### An AI-Powered System for Automated Glaucoma Detection from Retinal Fundus Images
 
-**Glaucoma AI -- Binary Classification**
+<p align="center">
+  <img src="docs/images/project-banner.png" alt="Glaucoma Detection System Banner" width="100%">
+</p>
 
-## ۱. معرفی پروژه
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch" alt="PyTorch">
+  <img src="https://img.shields.io/badge/React-Vite-61dafb?logo=react" alt="React">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Task-Binary%20Classification-purple" alt="Binary Classification">
+  <img src="https://img.shields.io/badge/Explainability-Grad--CAM-orange" alt="Grad-CAM">
+</p>
 
-این پروژه یک سامانه پژوهشی مبتنی بر یادگیری عمیق برای تحلیل تصاویر
-فوندوس شبکیه و طبقه‌بندی دودویی آن‌ها از نظر وجود یا عدم وجود گلوکوم است.
-هدف سامانه، کمک به تحلیل اولیه تصاویر و ارائه خروجی قابل بررسی برای
-پژوهشگران و متخصصان است.
+---
 
-مدل فعلی سامانه از معماری **EfficientNet-B0** استفاده می‌کند. برای افزایش
-پایداری پیش‌بینی، پنج مدل آموزش‌دیده در قالب یک مجموعه‌مدل (Ensemble)
-بارگذاری می‌شوند و خروجی آن‌ها برای تولید نتیجه نهایی ترکیب می‌شود.
+## Overview
 
-> **توجه پزشکی:** این نرم‌افزار یک ابزار پژوهشی و کمک‌تحلیلی است و جایگزین
-> معاینه چشم‌پزشک، تجهیزات تشخیصی یا نظر تخصصی پزشکی نیست. خروجی آن نباید
-> به‌تنهایی مبنای تشخیص یا تصمیم درمانی قرار گیرد.
+Glaucoma is a progressive eye disease that can cause irreversible vision loss if it is not detected and managed in its early stages. Automated analysis of retinal fundus images using deep learning offers a promising approach to supporting glaucoma screening and clinical decision-making.
 
-## ۲. مسئله و برچسب‌ها
+The **Glaucoma Detection System** is an AI-powered application designed to classify retinal fundus images into two categories:
 
-سامانه مسئله را به‌صورت طبقه‌بندی دودویی تعریف می‌کند:
+- **Healthy (Class 0)**
+- **Glaucoma (Class 1)**
 
-  برچسب   مفهوم
-  ------- ----------------------------
-  `0`     سالم (Healthy)
-  `1`     مبتلا به گلوکوم (Glaucoma)
+The system uses deep learning models to analyze retinal fundus images and estimate the probability of glaucoma. It also integrates Grad-CAM visualization to highlight image regions that contribute to the model's predictions.
 
-ورودی سامانه یک تصویر رنگی فوندوس چشم است. پس از پیش‌پردازش، تصویر به مدل
-داده می‌شود و سامانه کلاس پیش‌بینی‌شده و اطلاعات احتمال/اطمینان موجود در
-رابط را نمایش می‌دهد.
+The project combines model development, evaluation, explainability, and a web-based interface into a unified application.
 
-## ۳. فناوری‌های استفاده‌شده
+> **Important:** This system is developed for academic and research purposes. It is not a medical device and must not be used as a substitute for professional ophthalmological examination.
 
--   **Python:** زبان پیاده‌سازی بخش پردازش و یادگیری عمیق
--   **PyTorch و Torchvision:** بارگذاری و اجرای مدل‌های یادگیری عمیق
--   **FastAPI:** پیاده‌سازی API و سرویس بک‌اند
--   **Uvicorn:** اجرای سرور FastAPI
--   **React:** ساخت رابط کاربری
--   **Vite:** ابزار توسعه و اجرای فرانت‌اند
--   **HTML و CSS:** ساختار و طراحی رابط کاربری
+---
 
-## ۴. معماری کلی سامانه
+## Key Features
 
-سامانه از دو بخش اصلی تشکیل شده است:
+- Binary classification of retinal fundus images.
+- EfficientNet-B0-based five-fold ensemble prediction.
+- Image preprocessing with aspect-ratio preservation and padding.
+- Probability scores for healthy and glaucoma classes.
+- Grad-CAM-based visual explanations.
+- Interactive web interface for image submission and prediction.
+- FastAPI backend for model inference.
+- React and Vite frontend.
+- Independent evaluation on a held-out dataset.
+- Model comparison and performance analysis.
 
-### ۴.۱. بک‌اند (Backend)
+---
 
-بک‌اند مسئول دریافت تصویر، پیش‌پردازش، بارگذاری مدل‌های آموزش‌دیده، انجام
-استنتاج و بازگرداندن نتیجه به رابط کاربری است. سرویس با FastAPI
-پیاده‌سازی شده است.
+## Application Screenshots
 
-مسیر فایل اصلی بک‌اند:
+### Dashboard
 
-``` text
-backend/app.py
-```
+<p align="center">
+  <img src="docs/images/dashboard.png" alt="Application Dashboard" width="90%">
+</p>
 
-### ۴.۲. فرانت‌اند (Frontend)
+### Glaucoma Prediction
 
-فرانت‌اند رابطی است که کاربر از طریق آن تصویر را انتخاب و برای تحلیل
-ارسال می‌کند و نتیجه را مشاهده می‌کند. این بخش با React و Vite توسعه داده
-شده است.
+<p align="center">
+  <img src="docs/images/prediction.png" alt="Glaucoma Prediction Result" width="90%">
+</p>
 
-مسیر پوشه فرانت‌اند:
+### Grad-CAM Explainability
 
-``` text
-frontend/
-```
+<p align="center">
+  <img src="docs/images/gradcam.png" alt="Grad-CAM Visualization" width="90%">
+</p>
 
-### ۴.۳. جریان پردازش
+### Model Comparison
 
-1.  کاربر تصویر فوندوس را در رابط کاربری انتخاب می‌کند.
-2.  فرانت‌اند تصویر را به API بک‌اند ارسال می‌کند.
-3.  بک‌اند تصویر را دریافت و برای ورودی مدل آماده می‌کند.
-4.  پنج مدل EfficientNet-B0 آموزش‌دیده پیش‌بینی انجام می‌دهند.
-5.  خروجی مدل‌ها در قالب Ensemble ترکیب می‌شود.
-6.  نتیجه از طریق API به فرانت‌اند بازگردانده و نمایش داده می‌شود.
+<p align="center">
+  <img src="docs/images/model-comparison.png" alt="Model Performance Comparison" width="90%">
+</p>
 
-## ۵. مدل یادگیری عمیق و پیش‌پردازش
+---
 
-### ۵.۱. معماری فعلی
+## System Architecture
 
-مدل فعال نسخه محلی پروژه **EfficientNet-B0** است. وزن‌های پنج Fold در
-مسیرهای جداگانه نگهداری می‌شوند:
+The application follows a client-server architecture consisting of three main components:
 
-``` text
-models/
-└── EfficientNetB0/
-    ├── fold_1/
-    │   └── best_model.pth
-    ├── fold_2/
-    │   └── best_model.pth
-    ├── fold_3/
-    │   └── best_model.pth
-    ├── fold_4/
-    │   └── best_model.pth
-    └── fold_5/
-        └── best_model.pth
-```
+1. **Frontend:** A web-based interface developed using React and Vite.
+2. **Backend:** A REST API developed with FastAPI to handle image uploads, preprocessing, model inference, and Grad-CAM generation.
+3. **Deep Learning Models:** PyTorch-based classification models used for glaucoma prediction.
 
-فایل‌های `best_model.pth` وزن‌های ذخیره‌شده مدل‌های آموزش‌دیده هستند. برای
-اجرای پیش‌بینی، وجود هر پنج فایل در مسیرهای بالا لازم است.
+### Prediction Workflow
 
-### ۵.۲. پیش‌پردازش تصویر
+1. The user uploads a retinal fundus image.
+2. The backend receives and validates the image.
+3. The image is converted to RGB and preprocessed.
+4. The processed image is passed to the five EfficientNet-B0 fold models.
+5. The individual model outputs are combined to produce an ensemble prediction.
+6. Class probabilities and the predicted label are returned.
+7. Grad-CAM generates a visual explanation of the prediction.
+8. The frontend displays the classification result and visualization.
 
-در پیاده‌سازی فعلی، تصویر به فضای رنگی RGB تبدیل می‌شود، نسبت ابعاد آن حفظ
-شده و برای رسیدن به اندازه ورودی موردنیاز، با حاشیه‌گذاری به ابعاد
-`224×224` آماده می‌شود. سپس نرمال‌سازی با میانگین و انحراف معیار مجموعه
-ImageNet انجام می‌شود.
+---
 
-برای سازگاری نتایج، پیش‌پردازش زمان استنتاج باید با پیش‌پردازش استفاده‌شده
-در زمان آموزش یکسان باشد.
+## Dataset Information
 
-### ۵.۳. مجموعه‌مدل پنج‌تایی
+The project uses publicly available retinal fundus image datasets.
 
-پنج مدل آموزش‌دیده در زمان پیش‌بینی بارگذاری می‌شوند. ترکیب خروجی آن‌ها با
-هدف کاهش وابستگی به یک مدل منفرد و افزایش پایداری پیش‌بینی انجام می‌شود.
-جزئیات دقیق روش تجمیع خروجی باید مطابق کد پیاده‌سازی و گزارش آزمایش‌ها
-تفسیر شود.
+| Dataset | Purpose | Usage |
+|---|---|---|
+| ACRIMA | Model development | Training and validation |
+| PAPILA | Model development | Training and validation |
+| G1020 | Independent evaluation | Held-out testing |
+| ORIGA | Additional available dataset | Not included in the current training workflow |
 
-## ۶. ساختار پوشه‌های پروژه
+### Dataset Preparation
 
-ساختار اصلی نسخه محلی به‌صورت زیر است:
+The current training workflow uses definite diagnostic labels from ACRIMA and PAPILA.
 
-``` text
-E:\Glaucoma_Local\
+- Total images used: **1,125**
+- Healthy images: **642**
+- Glaucoma images: **483**
+- PAPILA suspect cases excluded: **68**
+
+The G1020 dataset is kept separate from the training and validation process and is intended for independent evaluation.
+
+PAPILA images are split at the patient level to prevent images belonging to the same patient from appearing in both training and validation subsets.
+
+---
+
+## Image Preprocessing
+
+All input images undergo a consistent preprocessing pipeline before being passed to the classification models.
+
+The main preprocessing steps include:
+
+1. Loading the retinal fundus image.
+2. Converting the image to RGB format.
+3. Resizing while preserving the original aspect ratio.
+4. Padding the resized image to obtain a square input.
+5. Normalizing image channels using ImageNet mean and standard deviation.
+
+**Model input size:** 224 × 224 pixels.
+
+This preprocessing pipeline provides a consistent input format for the deep learning architectures.
+
+---
+
+## Deep Learning Models
+
+### 1. EfficientNet-B0 — Primary Integrated Model
+
+EfficientNet-B0 is the primary classification architecture currently integrated into the application.
+
+The implemented model uses a five-fold ensemble strategy:
+
+- Five independently trained fold models.
+- Patient-level separation for PAPILA during cross-validation.
+- Individual probability estimation from each fold.
+- Aggregation of predictions to obtain the final ensemble output.
+
+The ensemble approach is intended to improve prediction robustness and reduce dependence on a single trained model.
+
+### 2. DenseNet121 — Additional Model Under Development
+
+DenseNet121 is being developed as an additional classification architecture for comparative experimentation.
+
+Its training workflow includes five-fold training and validation. However, DenseNet121 is not yet integrated into the application's inference pipeline.
+
+Therefore, the current application uses the EfficientNet-B0 ensemble for its predictions.
+
+---
+
+## Explainable Artificial Intelligence (XAI)
+
+To improve the interpretability of model predictions, the system incorporates **Gradient-weighted Class Activation Mapping (Grad-CAM)**.
+
+Grad-CAM generates a heatmap that highlights image regions contributing to the model's prediction.
+
+The current implementation supports:
+
+- Grad-CAM visualization for the EfficientNet-B0 architecture.
+- Heatmap generation for the five-fold ensemble.
+- Overlaying activation maps on the original fundus image.
+- Displaying the resulting visualization in the web interface.
+
+Grad-CAM provides visual insight into model behavior. However, highlighted regions should not be interpreted as definitive clinical evidence or anatomical segmentation.
+
+---
+
+## Evaluation Metrics
+
+The classification models are evaluated using standard binary classification metrics:
+
+| Metric | Description |
+|---|---|
+| Accuracy | Overall proportion of correct predictions |
+| Precision | Proportion of predicted glaucoma cases that are correct |
+| Sensitivity (Recall) | Ability to identify glaucoma cases |
+| Specificity | Ability to identify healthy cases |
+| F1-Score | Harmonic mean of precision and recall |
+| ROC-AUC | Ability to distinguish between the two classes |
+
+The evaluation process considers both classification performance and the balance between sensitivity and specificity.
+
+No final independent G1020 performance results are reported here until that evaluation has been completed.
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Deep Learning Framework | PyTorch |
+| Model Architectures | EfficientNet-B0, DenseNet121 |
+| Image Processing | Pillow, torchvision |
+| Explainable AI | Grad-CAM |
+| Backend | FastAPI |
+| Frontend | React |
+| Frontend Build Tool | Vite |
+| API Communication | REST API |
+| Version Control | Git and GitHub |
+
+---
+
+## Project Structure
+
+```text
+Glaucoma-Detection-System/
 │
-├── backend\
+├── backend/
 │   └── app.py
 │
-├── frontend\
-│   ├── src\
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── package.json
-│   ├── package-lock.json
-│   └── ...
+│   └── vite.config.js
 │
-├── models\
-│   └── EfficientNetB0\
-│       ├── fold_1\best_model.pth
-│       ├── fold_2\best_model.pth
-│       ├── fold_3\best_model.pth
-│       ├── fold_4\best_model.pth
-│       └── fold_5\best_model.pth
+├── docs/
+│   └── images/
+│       ├── dashboard.png
+│       ├── prediction.png
+│       ├── gradcam.png
+│       ├── model-comparison.png
+│       └── project-banner.png
 │
-├── .venv\
+├── experiments/                 # Local experimental outputs
+├── models/                      # Local model checkpoints
+├── datasets/                    # Local datasets
+│
+├── analyze_predictions.py
+├── check_data_leakage.py
+├── evaluate_papila.py
+├── prepare_densenet_dataset.py
+├── train_densenet_5fold_resume.py
+├── train_papila.py
+├── train_papila_validation.py
+├── train_papila_validation_v3.py
+├── validate_datasets.py
+│
+├── download_densenet_weights.py
 ├── Run_Project.bat
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-ممکن است فایل‌ها یا پوشه‌های دیگری نیز در نسخه کامل پروژه وجود داشته
-باشند. پوشه `.venv` محیط مجازی پایتون است و معمولاً نباید به مخزن عمومی
-یا بسته تحویلی منتقل شود.
+**Note:** Dataset files, trained model checkpoints, virtual environments, and experimental outputs are stored locally and are excluded from the Git repository through `.gitignore`.
 
-## ۷. پیش‌نیازهای اجرا
+---
 
-برای اجرای نسخه محلی در ویندوز، موارد زیر لازم است:
+## Installation and Setup
 
--   Windows 10 یا نسخه جدیدتر
--   Python 3.11
--   Node.js و npm
--   دسترسی به فایل‌های مدل در مسیر `models/EfficientNetB0`
--   فضای کافی برای نصب وابستگی‌ها و اجرای برنامه
+### Prerequisites
 
-نسخه محلی پروژه با پردازنده (CPU) قابل اجراست و برای اجرای معمول آن به
-کارت گرافیک NVIDIA نیاز نیست؛ البته سرعت پیش‌بینی به توان سخت‌افزاری سیستم
-وابسته است.
+Make sure the following software is installed:
 
-## ۸. نصب و راه‌اندازی
+- Python 3.10 or later
+- Node.js and npm
+- Git
 
-### ۸.۱. باز کردن ترمینال
+### 1. Clone the Repository
 
-Command Prompt یا ترمینال ویندوز را باز کنید.
+```bash
+git clone https://github.com/maederstgarfr/Glaucoma-Detection-System.git
+cd Glaucoma-Detection-System
+```
 
-### ۸.۲. فعال‌سازی محیط مجازی پایتون
+### 2. Set Up the Python Environment
 
-``` cmd
-cd /d E:\Glaucoma_Local
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```cmd
 .venv\Scripts\activate
 ```
 
-### ۸.۳. اجرای بک‌اند
+Install the backend dependencies required by the project:
 
-``` cmd
+```bash
+pip install torch torchvision fastapi uvicorn pillow numpy python-multipart
+```
+
+### 3. Configure Model Checkpoints
+
+Place the five trained EfficientNet-B0 fold checkpoints in the model directory expected by the backend.
+
+The trained checkpoints are not included in this repository.
+
+### 4. Start the Backend
+
+From the project root:
+
+```bash
 python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-پس از اجرای موفق، سرویس بک‌اند روی نشانی زیر در دسترس است:
+The backend API will be available at:
 
-``` text
+```text
 http://127.0.0.1:8000
 ```
 
-برای بررسی وضعیت API، نشانی زیر را در مرورگر باز کنید:
+API status endpoint:
 
-``` text
+```text
 http://127.0.0.1:8000/api/status
 ```
 
-مستندات تعاملی API در صورت فعال بودن مستندات پیش‌فرض FastAPI از این مسیر
-قابل مشاهده است:
+### 5. Start the Frontend
 
-``` text
-http://127.0.0.1:8000/docs
-```
+Open a separate terminal:
 
-### ۸.۴. اجرای فرانت‌اند
-
-یک پنجره جداگانه Command Prompt باز کنید:
-
-``` cmd
-cd /d E:\Glaucoma_Local\frontend
+```bash
+cd frontend
+npm install
 npm run dev -- --host 127.0.0.1
 ```
 
-پس از اجرای موفق Vite، رابط کاربری معمولاً از نشانی زیر در دسترس خواهد
-بود:
+The frontend will be available at:
 
-``` text
+```text
 http://127.0.0.1:5173
 ```
 
-هر دو سرویس بک‌اند و فرانت‌اند باید هم‌زمان در حال اجرا باشند.
+### 6. Run the Application
 
-### ۸.۵. اجرای سریع با فایل آماده
+Open the frontend URL in your browser and upload a retinal fundus image to obtain a classification result and Grad-CAM visualization.
 
-در ریشه پروژه فایل زیر قرار دارد:
+On Windows, the `Run_Project.bat` launcher can also be used to start the application.
 
-``` text
-Run_Project.bat
-```
+---
 
-با دوبار کلیک روی این فایل، پنجره‌های بک‌اند و فرانت‌اند اجرا شده و مرورگر
-باز می‌شود. برای ادامه کار، پنجره‌های سرور را نبندید. برای توقف برنامه،
-پنجره‌های مربوط به سرورها را ببندید.
+## Current Development Status
 
-## ۹. نحوه استفاده از سامانه
+| Component | Status |
+|---|---|
+| EfficientNet-B0 five-fold training | Implemented |
+| EfficientNet-B0 ensemble inference | Integrated |
+| Image preprocessing | Implemented |
+| FastAPI backend | Implemented |
+| React frontend | Implemented |
+| Grad-CAM visualization | Integrated |
+| PAPILA patient-level split | Implemented and verified |
+| DenseNet121 five-fold training | In progress |
+| DenseNet121 application integration | Not yet implemented |
+| Independent G1020 evaluation | Planned |
 
-1.  مطمئن شوید بک‌اند و فرانت‌اند اجرا شده‌اند.
-2.  نشانی `http://127.0.0.1:5173` را در مرورگر باز کنید.
-3.  به بخش تحلیل تصویر بروید.
-4.  تصویر فوندوس موردنظر را انتخاب یا بارگذاری کنید.
-5.  درخواست تحلیل را ارسال کنید.
-6.  منتظر بمانید تا مدل تصویر را پردازش کند.
-7.  کلاس پیش‌بینی‌شده و اطلاعات نتیجه را در رابط کاربری مشاهده کنید.
+---
 
-در اولین درخواست ممکن است بارگذاری وزن‌های مدل کمی زمان ببرد. پس از
-بارگذاری اولیه، درخواست‌های بعدی معمولاً بدون تکرار کامل فرایند بارگذاری
-مدل انجام می‌شوند.
+## Limitations
 
-## ۱۰. APIهای اصلی
+- The system performs binary classification and does not provide disease staging.
+- The prediction depends on the quality and characteristics of the input image.
+- Dataset characteristics may affect generalization to external populations.
+- Grad-CAM visualizations provide approximate explanations and do not establish clinical causality.
+- DenseNet121 is not currently part of the deployed inference pipeline.
+- The system has not been clinically validated.
 
-در نسخه فعلی، مسیرهای اصلی شناخته‌شده عبارت‌اند از:
+---
 
-  مسیر                  کاربرد
-  --------------------- --------------------------------------
-  `GET /api/status`     بررسی وضعیت سرویس و وجود فایل‌های مدل
-  `POST /api/predict`   دریافت تصویر و اجرای پیش‌بینی
+## Future Work
 
-برای مشاهده جزئیات ورودی و خروجی هر مسیر، در صورت فعال بودن مستندات
-FastAPI به آدرس `http://127.0.0.1:8000/docs` مراجعه کنید.
+Potential directions for further development include:
 
-## ۱۱. خطاهای رایج و راه‌حل‌ها
+- Completing DenseNet121 five-fold training.
+- Integrating DenseNet121 into the application.
+- Conducting independent evaluation using G1020.
+- Comparing the performance of different architectures.
+- Improving model calibration and generalization.
+- Expanding explainability and visualization capabilities.
+- Optimizing inference speed and application performance.
+- Evaluating the system on additional publicly available datasets.
 
-### خطای اتصال فرانت‌اند به بک‌اند
+---
 
--   مطمئن شوید پنجره بک‌اند باز است.
--   بررسی کنید سرویس روی پورت `8000` اجرا شده باشد.
--   نشانی `http://127.0.0.1:8000/api/status` را بررسی کنید.
+## Research and Academic Purpose
 
-### پیدا نشدن فایل مدل
+This project is developed as an academic research project focused on applying deep learning techniques to retinal fundus image analysis for glaucoma detection.
 
-مطمئن شوید هر پنج فایل زیر وجود دارند:
+The implementation aims to combine automated classification, model evaluation, and explainable AI within an interactive software application.
 
-``` text
-models\EfficientNetB0\fold_1\best_model.pth
-models\EfficientNetB0\fold_2\best_model.pth
-models\EfficientNetB0\fold_3\best_model.pth
-models\EfficientNetB0\fold_4\best_model.pth
-models\EfficientNetB0\fold_5\best_model.pth
-```
+## Disclaimer
 
-همچنین مسیر `MODEL_DIR` در فایل `backend/app.py` باید به پوشه
-`models\EfficientNetB0` اشاره کند.
+This software is intended exclusively for educational and research purposes. It is not designed, approved, or validated for clinical diagnosis, treatment decisions, or medical use.
 
-### خطای وابستگی‌های فرانت‌اند
+Any medical interpretation must be performed by qualified healthcare professionals.
 
-در صورت نصب نبودن وابستگی‌های فرانت‌اند:
+---
 
-``` cmd
-cd /d E:\Glaucoma_Local\frontend
-npm ci
-```
+## Author
 
-سپس اجرای فرانت‌اند را دوباره امتحان کنید.
+Developed as an academic project in the field of Artificial Intelligence and Medical Image Analysis.
 
-### خطای وابستگی‌های پایتون
-
-ابتدا محیط مجازی را فعال کنید. سپس وابستگی‌های موردنیاز را مطابق فایل
-وابستگی پروژه نصب کنید. اگر فایل `requirements.txt` در نسخه پروژه وجود
-ندارد، نباید نام بسته‌ها یا نسخه‌های آن‌ها را حدس زد؛ فهرست وابستگی‌ها باید
-از محیط و کد فعلی پروژه استخراج شود.
-
-## ۱۲. وضعیت توسعه و قابلیت‌های قابل تکمیل
-
-نسخه محلی فعلی با مدل EfficientNet-B0 و مجموعه پنج‌تایی آن امکان تحلیل
-تصویر را فراهم می‌کند. موارد زیر به‌عنوان بخش‌های توسعه‌ای پروژه در نظر
-گرفته شده‌اند و تا زمان پیاده‌سازی و آزمون نهایی نباید قابلیت آماده و
-تأییدشده تلقی شوند:
-
--   تکمیل و یکپارچه‌سازی معماری DenseNet121
--   پیاده‌سازی و ارزیابی Grad-CAM برای نمایش نواحی مؤثر در تصمیم مدل
--   تکمیل مقایسه منصفانه مدل‌ها با معیارهای ارزیابی یکسان
--   بررسی تعمیم‌پذیری مدل روی مجموعه‌داده مستقل و تحلیل خطاها
--   تکمیل مستندات فنی و آزمون‌های نرم‌افزاری
-
-## ۱۳. نکات علمی و محدودیت‌ها
-
--   عملکرد مدل به کیفیت تصویر، تنوع داده‌های آموزشی و نحوه برچسب‌گذاری
-    وابسته است.
--   دقت یا سایر معیارهای گزارش‌شده باید همراه با مجموعه‌داده، تعداد
-    نمونه‌ها، روش تقسیم داده و آستانه تصمیم‌گیری ارائه شوند.
--   ارزیابی روی داده‌های مستقل برای بررسی تعمیم‌پذیری اهمیت دارد.
--   خروجی مدل احتمالاً با عدم قطعیت همراه است؛ بنابراین نباید آن را معادل
-    تشخیص قطعی پزشکی در نظر گرفت.
--   برای انتشار نتایج پژوهشی، باید نسخه کد، وزن مدل، تنظیمات پیش‌پردازش و
-    پروتکل ارزیابی ثبت و ثابت نگه داشته شوند.
-
-## ۱۴. اطلاعات پروژه
-
-**نام:** سامانه هوشمند تشخیص گلوکوم از تصاویر فوندوس چشم\
-**نوع مسئله:** طبقه‌بندی دودویی تصویر\
-**کلاس‌ها:** سالم (0) و گلوکوم (1)\
-**مدل فعال نسخه محلی:** EfficientNet-B0\
-**روش فعلی:** مجموعه پنج مدل آموزش‌دیده (Five-Fold Ensemble)\
-**بک‌اند:** FastAPI\
-**فرانت‌اند:** React و Vite\
-**محیط اجرای نسخه محلی:** Windows، Python و Node.js
-
-------------------------------------------------------------------------
-
+**GitHub Repository:**  
+https://github.com/maederstgarfr/Glaucoma-Detection-System
