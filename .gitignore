@@ -52,3 +52,10 @@ desktop.ini
 *.tmp
 *.bak
 .tmp.driveupload/ 
+
+
+
+# Local utility and backup files
+scan_drive.py
+backend/app_before_gradcam.py
+.tmp.drivedownload/
