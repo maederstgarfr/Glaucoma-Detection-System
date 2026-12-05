@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="docs\images\project-banner.png" alt="Glaucoma Detection System Banner" width="850">
+  <img src="docs/images/project-banner.png" alt="Glaucoma Detection System Banner" width="850">
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ The following sections are reserved for screenshots of the developed application
 <!-- Add your dashboard screenshot here -->
 
 <p align="center">
-  <img src="docs\images\dashboard.png" alt="Application Dashboard" width="850">
+  <img src="docs/images/dashboard.png" alt="Application Dashboard" width="850">
 </p>
 
 ### 2. Image Analysis and Prediction
@@ -58,7 +58,7 @@ The following sections are reserved for screenshots of the developed application
 <!-- Add your prediction page screenshot here -->
 
 <p align="center">
-  <img src="docs\images\prediction.png" alt="Glaucoma Prediction Interface" width="850">
+  <img src="docs/images/prediction.png" alt="Glaucoma Prediction Interface" width="850">
 </p>
 
 ### 3. Grad-CAM Explainability
@@ -66,7 +66,7 @@ The following sections are reserved for screenshots of the developed application
 <!-- Add your Grad-CAM screenshot here -->
 
 <p align="center">
-  <img src="docs\images\gradcam.png" alt="Grad-CAM Visualization" width="850">
+  <img src="docs/images/gradcam.png" alt="Grad-CAM Visualization" width="850">
 </p>
 
 ### 4. Model Comparison
@@ -74,7 +74,7 @@ The following sections are reserved for screenshots of the developed application
 <!-- Add your model comparison screenshot here -->
 
 <p align="center">
-  <img src="docs\images\model-comparison.png" alt="Model Comparison Dashboard" width="850">
+  <img src="docs/images/model-comparison.png" alt="Model Comparison Dashboard" width="850">
 </p>
 
 ## System Architecture
