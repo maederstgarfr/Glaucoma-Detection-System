@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glaucoma AI | تشخیص گلوکوم</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">G</div>
+          <div>
+            <h2>Glaucoma<span>AI</span></h2>
+            <small>Medical Research Platform</small>
+          </div>
+        </div>
+
+        <div class="menu-label">منوی اصلی</div>
+        <nav class="navigation">
+          <button class="nav-link active" data-page="dashboard">
+            <span>◫</span> داشبورد
+          </button>
+          <button class="nav-link" data-page="analysis">
+            <span>◎</span> تحلیل تصویر
+          </button>
+          <button class="nav-link" data-page="comparison">
+            <span>▥</span> مقایسه مدل‌ها
+          </button>
+          <button class="nav-link" data-page="explainability">
+            <span>◉</span> Explainable AI
+          </button>
+          <button class="nav-link" data-page="about">
+            <span>ⓘ</span> درباره پروژه
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="status-dot"></div>
+          <div>
+            <strong>نسخه پژوهشی</strong>
+            <small>مدل‌ها هنوز متصل نشده‌اند</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">AI-POWERED MEDICAL RESEARCH</div>
+            <h1 id="page-title">داشبورد اصلی</h1>
+          </div>
+          <div class="profile">
+            <div class="profile-icon">AI</div>
+            <div>
+              <strong>پروژه تحقیقاتی</strong>
+              <small>Glaucoma Detection</small>
+            </div>
+          </div>
+        </header>
+
+        <div class="notice">
+          <span>ⓘ</span>
+          <p>
+            حالت نمایشی: هنوز هیچ مدل آموزش‌دیده‌ای متصل نیست. نتایج این نسخه
+            تشخیص پزشکی واقعی نیستند.
+          </p>
+        </div>
+
+        <!-- Dashboard -->
+        <section class="page active" id="dashboard">
+          <div class="welcome">
+            <div>
+              <span class="pill">DEEP LEARNING · XAI</span>
+              <h2>ارزیابی هوشمند تصاویر شبکیه</h2>
+              <p>
+                مقایسه MobileNetV2 و ResNet50 برای پژوهش تشخیص گلوکوم با رویکرد
+                هوش مصنوعی توضیح‌پذیر.
+              </p>
+              <button class="primary-btn" data-go="analysis">
+                شروع تحلیل تصویر <span>←</span>
+              </button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="hero-center">AI</div>
+              <span class="spark spark-one">✦</span>
+              <span class="spark spark-two">✧</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <h3>نمای کلی پروژه</h3>
+              <p>وضعیت فعلی محیط پژوهشی</p>
+            </div>
+            <span class="muted">نسخه اولیه</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue">◉</div>
+              <span>مدل‌های مورد بررسی</span>
+              <strong>02</strong>
+              <small>MobileNetV2 و ResNet50</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon purple">▧</div>
+              <span>تصاویر بارگذاری‌شده</span>
+              <strong id="image-count">00</strong>
+              <small>در این نشست مرورگر</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan">◎</div>
+              <span>روش توضیح‌پذیری</span>
+              <strong class="stat-word">Grad-CAM</strong>
+              <small>پس از اتصال مدل فعال می‌شود</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon amber">⌁</div>
+              <span>وضعیت مدل‌ها</span>
+              <strong class="stat-word warning-text">در انتظار</strong>
+              <small>وزن‌های مدل موجود نیستند</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>مدل‌های پژوهش</h3>
+                  <p>معماری‌های منتخب برای مقایسه</p>
+                </div>
+                <span class="mini-badge">2 Models</span>
+              </div>
+              <div class="model-row">
+                <div class="model-symbol">M</div>
+                <div class="model-info">
+                  <strong>MobileNetV2</strong>
+                  <small>معماری سبک و کم‌هزینه محاسباتی</small>
+                </div>
+                <span class="status-tag">تعریف‌شده</span>
+              </div>
+              <div class="model-row">
+                <div class="model-symbol resnet">R</div>
+                <div class="model-info">
+                  <strong>ResNet50</strong>
+                  <small>شبکه عمیق با اتصالات باقیمانده</small>
+                </div>
+                <span class="status-tag">تعریف‌شده</span>
+              </div>
+            </article>
+
+            <article class="panel research-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>مراحل پژوهش</h3>
+                  <p>مسیر پیشنهادی اجرای پروژه</p>
+                </div>
+              </div>
+              <div class="research-step">
+                <span class="step-number">01</span>
+                <div>
+                  <strong>آماده‌سازی داده‌ها</strong
+                  ><small>تصاویر شبکیه و برچسب‌ها</small>
+                </div>
+              </div>
+              <div class="research-step">
+                <span class="step-number">02</span>
+                <div>
+                  <strong>آموزش و ارزیابی</strong
+                  ><small>آموزش مدل‌ها و محاسبه معیارها</small>
+                </div>
+              </div>
+              <div class="research-step">
+                <span class="step-number">03</span>
+                <div>
+                  <strong>توضیح‌پذیری</strong
+                  ><small>تولید نقشه‌های Grad-CAM</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Image analysis -->
+        <section class="page" id="analysis">
+          <div class="section-heading">
+            <div>
+              <h3>تحلیل تصویر شبکیه</h3>
+              <p>یک تصویر از دستگاه خود انتخاب کن تا پیش‌نمایش آن را ببینی.</p>
+            </div>
+          </div>
+
+          <div class="analysis-layout">
+            <article class="panel upload-panel">
+              <h3>بارگذاری تصویر Fundus</h3>
+              <p class="muted">فرمت‌های متداول تصویر: JPG، PNG و WEBP</p>
+
+              <label class="upload-zone" id="drop-zone" for="image-input">
+                <div class="upload-symbol">↑</div>
+                <strong>تصویر را اینجا انتخاب کن</strong>
+                <span>یا فایل را به این قسمت بکش</span>
+                <span class="browse-btn">انتخاب تصویر</span>
+                <input
+                  type="file"
+                  id="image-input"
+                  accept="image/jpeg,image/png,image/webp"
+                />
+              </label>
+
+              <div id="file-info" class="file-info hidden"></div>
+
+              <label class="field-label" for="model-select"
+                >مدل مورد بررسی</label
+              >
+              <select id="model-select" class="select-field">
+                <option value="mobilenet">MobileNetV2</option>
+                <option value="resnet">ResNet50</option>
+              </select>
+
+              <button class="primary-btn full-width" id="analyze-btn" disabled>
+                بررسی وضعیت تحلیل
+              </button>
+              <p id="analysis-message" class="helper-text">
+                برای شروع، ابتدا یک تصویر انتخاب کن.
+              </p>
+            </article>
+
+            <article class="panel preview-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>پیش‌نمایش تصویر</h3>
+                  <p>تصویر انتخاب‌شده روی دستگاه تو</p>
+                </div>
+                <span class="mini-badge">Preview</span>
+              </div>
+              <div class="image-preview" id="image-preview">
+                <div class="preview-placeholder">
+                  <span>◎</span>
+                  <strong>هنوز تصویری انتخاب نشده</strong>
+                  <small
+                    >پس از انتخاب فایل، تصویر اینجا نمایش داده می‌شود.</small
+                  >
+                </div>
+                <img
+                  id="preview-img"
+                  alt="پیش‌نمایش تصویر شبکیه"
+                  class="hidden"
+                />
+              </div>
+              <div class="preview-footer">
+                <span>وضعیت مدل</span>
+                <span class="status-tag">متصل نشده</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Model comparison -->
+        <section class="page" id="comparison">
+          <div class="section-heading">
+            <div>
+              <h3>مقایسه عملکرد مدل‌ها</h3>
+              <p>
+                معیارها پس از آموزش و ارزیابی واقعی در این بخش قرار می‌گیرند.
+              </p>
+            </div>
+          </div>
+
+          <div class="stats-grid metric-grid">
+            <article class="stat-card">
+              <span>Accuracy</span><strong>—</strong><small>دقت کلی</small>
+            </article>
+            <article class="stat-card">
+              <span>Precision</span><strong>—</strong
+              ><small>دقت پیش‌بینی مثبت</small>
+            </article>
+            <article class="stat-card">
+              <span>Recall / Sensitivity</span><strong>—</strong
+              ><small>حساسیت</small>
+            </article>
+            <article class="stat-card">
+              <span>F1-score</span><strong>—</strong
+              ><small>میانگین هارمونیک</small>
+            </article>
+          </div>
+
+          <article class="panel comparison-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>جدول مقایسه</h3>
+                <p>هیچ مقدار آزمایشی به‌عنوان نتیجه واقعی درج نشده است.</p>
+              </div>
+              <span class="status-tag">داده لازم است</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>معیار</th>
+                    <th>MobileNetV2</th>
+                    <th>ResNet50</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Accuracy</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Precision</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Recall / Sensitivity</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Specificity</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>F1-score</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Inference time</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Explainable AI -->
+        <section class="page" id="explainability">
+          <div class="section-heading">
+            <div>
+              <h3>هوش مصنوعی توضیح‌پذیر</h3>
+              <p>بررسی نواحی مؤثر بر پیش‌بینی مدل پس از اتصال مدل واقعی.</p>
+            </div>
+          </div>
+          <div class="content-grid">
+            <article class="panel">
+              <div class="xai-illustration">✳</div>
+              <h3>Grad-CAM</h3>
+              <p class="muted">
+                Grad-CAM با ایجاد نقشه حرارتی، نواحی مؤثر بر خروجی یک مدل بینایی
+                را مشخص می‌کند. این نقشه به‌تنهایی دلیل پزشکی قطعی نیست.
+              </p>
+              <span class="status-tag">در انتظار اتصال مدل</span>
+            </article>
+            <article class="panel">
+              <h3>مراحل نمایش توضیح</h3>
+              <div class="research-step">
+                <span class="step-number">01</span>
+                <div>
+                  <strong>انتخاب تصویر</strong><small>تصویر ورودی مدل</small>
+                </div>
+              </div>
+              <div class="research-step">
+                <span class="step-number">02</span>
+                <div>
+                  <strong>اجرای مدل آموزش‌دیده</strong
+                  ><small>تولید خروجی مدل</small>
+                </div>
+              </div>
+              <div class="research-step">
+                <span class="step-number">03</span>
+                <div>
+                  <strong>تولید و نمایش نقشه حرارتی</strong
+                  ><small>همراه تصویر اصلی</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section class="page" id="about">
+          <div class="section-heading">
+            <div>
+              <h3>درباره پروژه</h3>
+              <p>شرح هدف پژوهش</p>
+            </div>
+          </div>
+          <article class="panel about-panel">
+            <span class="pill">RESEARCH PROJECT</span>
+            <h2>
+              Comparative Evaluation of MobileNetV2 and ResNet50 for Glaucoma
+              Detection from Fundus Images Using Explainable AI
+            </h2>
+            <p>
+              هدف این پروژه مقایسه دو معماری یادگیری عمیق برای طبقه‌بندی تصاویر
+              فوندوس در پژوهش تشخیص گلوکوم و بررسی توضیح‌پذیری خروجی‌ها با
+              روش‌هایی مانند Grad-CAM است.
+            </p>
+            <h3>محورهای اصلی</h3>
+            <ul>
+              <li>آماده‌سازی و پیش‌پردازش تصاویر شبکیه</li>
+              <li>آموزش و ارزیابی منصفانه دو مدل</li>
+              <li>محاسبه معیارهای عملکرد روی مجموعه آزمون مستقل</li>
+              <li>بررسی نقشه‌های توضیح‌پذیری در کنار تصاویر اصلی</li>
+            </ul>
+            <div class="notice inline-notice">
+              این رابط یک نمونه اولیه آموزشی است و برای تشخیص یا تصمیم‌گیری
+              درمانی طراحی نشده است.
+            </div>
+          </article>
+        </section>
+
+        <footer class="footer">
+          Glaucoma AI Research Interface <span>·</span> Prototype v1.0
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

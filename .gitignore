@@ -1,0 +1,54 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datasets - medical images
+datasets/
+data/
+*.xlsx
+*.xls
+*.csv
+
+# Trained models and checkpoints
+models/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Experiments and generated results
+experiments/
+logs/
+*.log
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+.tmp.driveupload/ 
